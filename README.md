@@ -14,7 +14,8 @@ Built in phases.
   - **`/prototype`**: splash, home, theme picker, photo drill with the prep timer, live conversation with the examiner, feedback, Story Vault and progress.
   - **`/design`**: every colour, font and component on one page.
   - It can also be installed as a home-screen app (PWA).
-- **Coming next:** the Photo Drill with the real voice examiner → Story Vault → gamification and admin tools.
+- **Live voice (done):** at **`/talk`** you really talk to Mrs Lim using your voice, powered by the Inworld Realtime API over WebRTC. Our server creates a short-lived token, so the API key never reaches the browser, and audio is never recorded. To use it, add `INWORLD_API_KEY` (a Realtime-only key) to `.env.local`. Allow the microphone when the browser asks.
+- **Not built yet:** AI scoring of the conversation (the feedback screen uses example data), the Story Vault interviewer, admin pages and real exam photos.
 
 ## Look and feel (v2)
 
