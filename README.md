@@ -44,13 +44,14 @@ npm run dev
 
 and open **http://localhost:3000**. The database is created automatically the first time.
 
-**On a phone:** connect it to the same Wi-Fi, and open the "Network" address that `npm run dev` prints (for example `http://192.168.1.20:3000`).
+**On a phone:** run `npm run phone` instead (this builds the finished version, which phones can use). Connect the phone to the same Wi-Fi and open your computer's address with `:3000` at the end, for example `http://192.168.1.20:3000`. On a Mac, find the address in **System Settings → Wi-Fi → Details → IP address**.
 
 ## Useful commands
 
 | Command | What it does |
 |---|---|
-| `npm run dev` | Starts ChitChamp on your computer. |
+| `npm run dev` | Starts ChitChamp on your computer (for development). |
+| `npm run phone` | Starts the finished version so phones on the same Wi-Fi can use it. |
 | `npm test` | Runs the automated tests. |
 | `npm run create-invite -- 3 "Tan family"` | Makes an invite code that 3 families can use (you can also do this at `/admin`). |
 | `npm run reset-password -- parent@example.com` | Gives a parent a temporary password if they forget theirs. |
