@@ -23,7 +23,7 @@ export default function PrototypeSplash() {
       </h1>
       <p className="mt-1 font-display text-xl font-semibold">Talk like a champ</p>
       <p className="mt-4 max-w-xs text-center font-medium">
-        A clickable preview of the main screens with pretend data. The voice examiner isn&apos;t connected yet.
+        Practise the PSLE English Oral by talking out loud with Mrs Lim, a friendly AI examiner.
       </p>
       <Link
         href="/prototype/home"
