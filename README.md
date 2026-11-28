@@ -1,0 +1,72 @@
+# ChitChamp 🗣️⭐
+
+**A free, friendly voice-AI coach for the Singapore PSLE English Oral exam (Primary 5–6).**
+
+Children practise the exam's *Stimulus-Based Conversation*: they look at a real photo, then chat with a warm AI examiner who asks follow-up questions like a real one. They also build a "Story Vault" of their own real-life experiences to use as examples, and get gentle, rubric-inspired feedback.
+
+> Our feedback is inspired by the PSLE Oral format. It is **not** official SEAB marking.
+
+## Status
+
+Built in phases. **Phase 1 (done):** parent accounts, consent, child profiles, parent PIN, invite codes, and real data deletion.
+Coming next: design system and prototype → Photo Drill with the voice examiner → Story Vault → gamification and admin tools.
+
+## Privacy and safety by design
+
+- **Parent first.** A parent creates the account and gives consent before a child can use it. Children only ever give a first name or nickname.
+- **Parent PIN.** Children use the app on a parent's logged-in device. Settings and deleting data are locked behind a 4-digit parent PIN.
+- **Really delete.** Deleting a child or an account removes all linked data at once, including the database's temporary files. Automated tests check this.
+- **No audio is kept.** Only transcripts and scores are stored (from Phase 3).
+- **Local by default.** All data lives in one database file on the computer running ChitChamp (`data/chitchamp.db`). It is never uploaded to GitHub.
+- Passwords and PINs are stored only as scrambled hashes (scrypt). Logins lock after repeated wrong guesses.
+
+## Run it on your computer
+
+You need **Node.js 24** (download the "LTS" version from nodejs.org).
+
+```bash
+git clone <this repository's URL>
+cd voiceai-hackathon
+npm install
+cp .env.example .env.local
+```
+
+Open `.env.local` and fill it in:
+- `APP_SECRET`: paste the output of `node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"`
+- `ADMIN_EMAILS`: the email you'll sign up with (this makes you the admin)
+- `INVITE_CODES_REQUIRED`: `false` to let anyone sign up, `true` for invite-only
+
+Then start it:
+
+```bash
+npm run dev
+```
+
+and open **http://localhost:3000**. The database is created automatically the first time.
+
+**On a phone:** connect it to the same Wi-Fi, and open the "Network" address that `npm run dev` prints (for example `http://192.168.1.20:3000`).
+
+## Useful commands
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Starts ChitChamp on your computer. |
+| `npm test` | Runs the automated tests. |
+| `npm run create-invite -- 3 "Tan family"` | Makes an invite code that 3 families can use (you can also do this at `/admin`). |
+| `npm run reset-password -- parent@example.com` | Gives a parent a temporary password if they forget theirs. |
+
+## Settings
+
+- **Numbers** (preparation time, daily limits, PIN rules) are in `src/config/app.ts`.
+- **Secret keys and switches** are in `.env.local`, which is never uploaded. `.env.example` lists every setting.
+
+## How it's built
+
+- **Next.js 16** (React) in TypeScript. Pages that need the login sit inside `<Suspense>` because of Next.js "Cache Components". See `AGENTS.md`.
+- **Database:** SQLite, built into Node.js (`node:sqlite`), in a single file. All data access goes through `src/lib/store.ts`, so it can be swapped for a hosted database later.
+- **Database changes:** SQL files in `db/migrations/` are applied automatically on start. Every table holding family data must reference `parents` or `children` with `on delete cascade`.
+- **Coming in later phases:** Inworld Realtime API (live voice examiner) and the OpenAI API (scoring, Story Cards, safety checks), each behind a small adapter so it can be swapped.
+
+## Licence
+
+Code: see `LICENSE` (to be added). Artwork credits will be listed in `assets/README.md`.

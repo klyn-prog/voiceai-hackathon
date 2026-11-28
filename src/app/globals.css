@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+/* Basic ChitChamp colours. Phase 2 turns this into the full design system.
+   All text/background pairs below pass WCAG AA (4.5:1) contrast. */
+:root {
+  --cc-cream: #fff8f0;
+  --cc-surface: #ffffff;
+  --cc-ink: #1f2430;
+  --cc-ink-soft: #4b5262;
+  --cc-coral: #b83e2c;        /* buttons: white text on this = 5.6:1 */
+  --cc-coral-soft: #ffe3dc;
+  --cc-teal: #0f6e6a;
+  --cc-teal-soft: #d8f1ef;
+  --cc-amber-soft: #fff1cc;
+  --cc-line: #eadfd3;
+  --cc-focus: #1d4ed8;
+}
+
+@theme inline {
+  --color-cream: var(--cc-cream);
+  --color-surface: var(--cc-surface);
+  --color-ink: var(--cc-ink);
+  --color-ink-soft: var(--cc-ink-soft);
+  --color-coral: var(--cc-coral);
+  --color-coral-soft: var(--cc-coral-soft);
+  --color-teal: var(--cc-teal);
+  --color-teal-soft: var(--cc-teal-soft);
+  --color-amber-soft: var(--cc-amber-soft);
+  --color-line: var(--cc-line);
+  --font-sans: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+}
+
+html {
+  background: var(--cc-cream);
+  color: var(--cc-ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--cc-cream);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cc-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
