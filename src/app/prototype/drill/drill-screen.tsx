@@ -82,7 +82,7 @@ export function DrillScreen() {
         </div>
 
         <div className="mt-6 flex flex-col gap-3">
-          <Link href="/prototype/live" className={buttonStyles.primary}>
+          <Link href="/talk" className={buttonStyles.primary}>
             {timeUp ? "Time's up — start talking" : "I'm ready — start talking"}
           </Link>
           <button

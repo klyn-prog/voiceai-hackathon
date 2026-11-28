@@ -17,6 +17,12 @@ export const env = {
   /** Shows a "Try the demo" button that skips login. For local testing and judges only. */
   demoLogin: () => process.env.DEMO_LOGIN === "true",
   inviteCodesRequired: () => process.env.INVITE_CODES_REQUIRED === "true",
+  /** Inworld "Realtime-only" API key (Base64 credential). Server only, never sent to the browser. */
+  inworldApiKey: () => process.env.INWORLD_API_KEY?.trim() || null,
+  /** Mrs Lim's designed voice ID. Falls back to Inworld's built-in "Olivia". */
+  inworldVoice: () => process.env.INWORLD_VOICE_ID?.trim() || "Olivia",
+  /** Optional: which LLM Inworld uses for the examiner. Empty = Inworld's default. */
+  inworldModel: () => process.env.INWORLD_LLM_MODEL?.trim() || null,
   adminEmails: () =>
     (process.env.ADMIN_EMAILS ?? "")
       .split(",")
