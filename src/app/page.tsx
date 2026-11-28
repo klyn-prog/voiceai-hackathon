@@ -32,6 +32,9 @@ export default function Home() {
         <ButtonLink href="/login" variant="secondary">
           Log in
         </ButtonLink>
+        <ButtonLink href="/prototype" variant="secondary">
+          👀 Preview the main screens
+        </ButtonLink>
         <ButtonLink href="/privacy" variant="quiet">
           How we protect your child&apos;s privacy
         </ButtonLink>

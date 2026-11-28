@@ -1,0 +1,117 @@
+/* =====================================================================
+   ChitChamp theme — every colour, font, size, spacing and motion setting
+   lives here. Change a value once and it updates the whole app.
+   See it all on one page at /design.
+
+   Contrast (WCAG AA needs 4.5:1 for text). Checked pairs:
+     ink on cream 14.7 · ink-soft on cream 7.4 · white on coral 5.6
+     coral on cream 5.3 · white on teal 6.1 · ink on amber 12.8
+     white on violet 7.7 · white on sky 6.8 · white on gold-ink 7.3
+   ===================================================================== */
+
+:root {
+  /* ---------- Colours ---------- */
+  --cc-cream: #fff8f0;        /* page background */
+  --cc-surface: #ffffff;      /* cards */
+  --cc-ink: #1f2430;          /* main text */
+  --cc-ink-soft: #4b5262;     /* secondary text */
+  --cc-line: #eadfd3;         /* borders */
+
+  --cc-coral: #b83e2c;        /* primary actions */
+  --cc-coral-bright: #f26b4f; /* decoration only, never text */
+  --cc-coral-soft: #ffe3dc;
+  --cc-coral-ink: #8a2b1d;    /* coral text on coral-soft */
+
+  --cc-teal: #0f6e6a;         /* secondary actions, "your turn" */
+  --cc-teal-soft: #d8f1ef;
+
+  --cc-sun: #f5b82e;          /* XP, stars (with ink text) */
+  --cc-sun-soft: #fff1cc;
+  --cc-amber: #ffe7a8;        /* timer's last minute — calm, never red */
+  --cc-amber-line: #c98a00;
+  --cc-gold-ink: #7a4d00;
+
+  --cc-violet: #5b3fa8;
+  --cc-violet-soft: #ece6ff;
+  --cc-sky: #1c5d99;
+  --cc-sky-soft: #e1eefb;
+  --cc-leaf: #2f6b1e;
+  --cc-leaf-soft: #e3f2da;
+
+  --cc-focus: #1d4ed8;
+
+  /* Story Card rarity frames (always shown with a text label + icon too) */
+  --cc-rarity-common: #8a8f99;
+  --cc-rarity-rare: var(--cc-sky);
+  --cc-rarity-epic: var(--cc-violet);
+  --cc-rarity-legendary: #c98a00;
+
+  /* ---------- Type ---------- */
+  --cc-font-body: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+  --cc-letter-spacing: 0;
+  --cc-word-spacing: 0;
+  --cc-line-height: 1.55;
+
+  /* ---------- Shape & depth ---------- */
+  --cc-radius-sm: 0.75rem;
+  --cc-radius-md: 1rem;
+  --cc-radius-lg: 1.5rem;
+  --cc-radius-xl: 2rem;
+  --cc-shadow-card: 0 1px 2px rgb(31 36 48 / 0.06), 0 4px 16px rgb(31 36 48 / 0.06);
+  --cc-shadow-lift: 0 8px 28px rgb(31 36 48 / 0.14);
+
+  /* ---------- Motion ---------- */
+  --cc-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --cc-duration: 220ms;
+  --cc-duration-slow: 600ms;
+}
+
+/* Dyslexia-friendly reading mode (Lexend, more spacing). Toggled per device. */
+:root[data-font="lexend"] {
+  --cc-font-body: var(--font-lexend), system-ui, sans-serif;
+  --cc-letter-spacing: 0.02em;
+  --cc-word-spacing: 0.08em;
+  --cc-line-height: 1.7;
+}
+
+/* Respect the device's "reduce motion" setting everywhere. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --cc-duration: 1ms;
+    --cc-duration-slow: 1ms;
+  }
+}
+
+/* Make tokens available as Tailwind classes, e.g. bg-coral, text-ink-soft, rounded-card */
+@theme inline {
+  --color-cream: var(--cc-cream);
+  --color-surface: var(--cc-surface);
+  --color-ink: var(--cc-ink);
+  --color-ink-soft: var(--cc-ink-soft);
+  --color-line: var(--cc-line);
+  --color-coral: var(--cc-coral);
+  --color-coral-bright: var(--cc-coral-bright);
+  --color-coral-soft: var(--cc-coral-soft);
+  --color-coral-ink: var(--cc-coral-ink);
+  --color-teal: var(--cc-teal);
+  --color-teal-soft: var(--cc-teal-soft);
+  --color-sun: var(--cc-sun);
+  --color-sun-soft: var(--cc-sun-soft);
+  --color-amber-soft: var(--cc-sun-soft);
+  --color-amber: var(--cc-amber);
+  --color-amber-line: var(--cc-amber-line);
+  --color-gold-ink: var(--cc-gold-ink);
+  --color-violet: var(--cc-violet);
+  --color-violet-soft: var(--cc-violet-soft);
+  --color-sky: var(--cc-sky);
+  --color-sky-soft: var(--cc-sky-soft);
+  --color-leaf: var(--cc-leaf);
+  --color-leaf-soft: var(--cc-leaf-soft);
+
+  --font-sans: var(--cc-font-body);
+
+  --radius-card: var(--cc-radius-lg);
+  --radius-pill: 999px;
+  --shadow-card: var(--cc-shadow-card);
+  --shadow-lift: var(--cc-shadow-lift);
+}

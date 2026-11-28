@@ -1,34 +1,5 @@
 @import "tailwindcss";
-
-/* Basic ChitChamp colours. Phase 2 turns this into the full design system.
-   All text/background pairs below pass WCAG AA (4.5:1) contrast. */
-:root {
-  --cc-cream: #fff8f0;
-  --cc-surface: #ffffff;
-  --cc-ink: #1f2430;
-  --cc-ink-soft: #4b5262;
-  --cc-coral: #b83e2c;        /* buttons: white text on this = 5.6:1 */
-  --cc-coral-soft: #ffe3dc;
-  --cc-teal: #0f6e6a;
-  --cc-teal-soft: #d8f1ef;
-  --cc-amber-soft: #fff1cc;
-  --cc-line: #eadfd3;
-  --cc-focus: #1d4ed8;
-}
-
-@theme inline {
-  --color-cream: var(--cc-cream);
-  --color-surface: var(--cc-surface);
-  --color-ink: var(--cc-ink);
-  --color-ink-soft: var(--cc-ink-soft);
-  --color-coral: var(--cc-coral);
-  --color-coral-soft: var(--cc-coral-soft);
-  --color-teal: var(--cc-teal);
-  --color-teal-soft: var(--cc-teal-soft);
-  --color-amber-soft: var(--cc-amber-soft);
-  --color-line: var(--cc-line);
-  --font-sans: var(--font-nunito), ui-rounded, system-ui, sans-serif;
-}
+@import "./theme.css";
 
 html {
   background: var(--cc-cream);
@@ -38,9 +9,11 @@ html {
 
 body {
   background: var(--cc-cream);
-  font-family: var(--font-sans);
+  font-family: var(--cc-font-body);
   font-size: 1.0625rem;
-  line-height: 1.55;
+  line-height: var(--cc-line-height);
+  letter-spacing: var(--cc-letter-spacing);
+  word-spacing: var(--cc-word-spacing);
 }
 
 :focus-visible {
@@ -51,6 +24,52 @@ body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ---------- Shared animations (all gentle; switched off by reduce-motion) ---------- */
+@keyframes cc-pop {
+  0% { transform: scale(0.6) rotate(-6deg); opacity: 0; }
+  60% { transform: scale(1.06) rotate(1deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); }
+}
+@keyframes cc-rise {
+  from { transform: translateY(12px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes cc-pulse-ring {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+@keyframes cc-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes cc-dots {
+  0%, 80%, 100% { opacity: 0.25; }
+  40% { opacity: 1; }
+}
+@keyframes cc-shine {
+  from { transform: translateX(-120%) rotate(20deg); }
+  to { transform: translateX(220%) rotate(20deg); }
+}
+
+/* 3D flip for Story Cards */
+.cc-flip { perspective: 1200px; }
+.cc-flip-inner {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform var(--cc-duration-slow) var(--cc-ease);
+}
+.cc-flip[data-flipped="true"] .cc-flip-inner { transform: rotateY(180deg); }
+.cc-flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.cc-flip-back { position: absolute; inset: 0; transform: rotateY(180deg); }
+@media (prefers-reduced-motion: reduce) {
+  /* No spinning: just swap faces. */
+  .cc-flip[data-flipped="true"] .cc-flip-inner { transform: none; }
+  .cc-flip[data-flipped="true"] .cc-flip-front { visibility: hidden; }
+  .cc-flip-back { transform: none; visibility: hidden; }
+  .cc-flip[data-flipped="true"] .cc-flip-back { visibility: visible; }
 }

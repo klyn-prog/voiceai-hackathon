@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { ActionForm, SubmitButton } from "@/components/action-form";
 import { Avatar } from "@/components/avatar";
+import { ReadingFontToggle } from "@/components/ds/reading-font-toggle";
 import { Brand, ButtonLink, Card, Field, H1, Loading, Notice, Page, buttonStyles, inputStyles } from "@/components/ui";
 import { appConfig } from "@/config/app";
 import { signOut } from "@/app/login/actions";
@@ -84,6 +85,7 @@ async function Parent({ searchParams }: { searchParams: PageProps<"/parent">["se
 
       <h2 className="mb-3 mt-8 text-lg font-extrabold">Settings</h2>
       <div className="space-y-3">
+        <ReadingFontToggle />
         <ButtonLink href="/parent/pin?from=settings" variant="secondary">
           Change parent PIN
         </ButtonLink>
