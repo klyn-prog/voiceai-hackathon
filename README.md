@@ -53,6 +53,7 @@ and open **http://localhost:3000**. The database is created automatically the fi
 | `npm run dev` | Starts ChitChamp on your computer (for development). |
 | `npm run phone` | Starts the finished version so phones on the same Wi-Fi can use it. |
 | `npm test` | Runs the automated tests. |
+| `npm run seed-demo` | Creates a ready-made demo parent account (with a PIN and two children) for trying the app. Login details go in `data/demo-account.txt`. Run again to reset it. |
 | `npm run create-invite -- 3 "Tan family"` | Makes an invite code that 3 families can use (you can also do this at `/admin`). |
 | `npm run reset-password -- parent@example.com` | Gives a parent a temporary password if they forget theirs. |
 
