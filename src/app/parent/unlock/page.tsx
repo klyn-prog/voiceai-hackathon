@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { ActionForm, SubmitButton } from "@/components/action-form";
-import { Brand, Field, H1, Lead, Page, buttonStyles, inputStyles } from "@/components/ui";
+import { Brand, Field, H1, Lead, Notice, Page, buttonStyles, inputStyles } from "@/components/ui";
 import { appConfig } from "@/config/app";
+import { DEMO_PIN } from "@/lib/demo";
+import { env } from "@/lib/env";
 import { signOut } from "@/app/login/actions";
 import { unlockWithPin } from "../actions";
 
@@ -11,6 +13,7 @@ export default function UnlockPage() {
       <Brand />
       <H1>Parent area</H1>
       <Lead>Please enter your parent PIN.</Lead>
+      {env.demoLogin() && <Notice>Demo family PIN: {DEMO_PIN}</Notice>}
       <ActionForm action={unlockWithPin}>
         <Field label="Parent PIN">
           <input

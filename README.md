@@ -53,7 +53,11 @@ and open **http://localhost:3000**. The database is created automatically the fi
 | `npm run dev` | Starts ChitChamp on your computer (for development). |
 | `npm run phone` | Starts the finished version so phones on the same Wi-Fi can use it. |
 | `npm test` | Runs the automated tests. |
-| `npm run seed-demo` | Creates a ready-made demo parent account (with a PIN and two children) for trying the app. Login details go in `data/demo-account.txt`. Run again to reset it. |
+| `npm run seed-demo` | Resets the demo family (Mei and Jun) to fresh. |
+
+### Quick demo (no sign-up)
+
+With `DEMO_LOGIN=true` in `.env.local` (the default in `.env.example`), the home page shows **"▶ Try the demo — no login needed"**. It opens a ready-made demo family with two children, Mei (P5) and Jun (P6). The parent PIN, **2468**, is shown on the PIN screen. Turn this off if real families use your copy.
 | `npm run create-invite -- 3 "Tan family"` | Makes an invite code that 3 families can use (you can also do this at `/admin`). |
 | `npm run reset-password -- parent@example.com` | Gives a parent a temporary password if they forget theirs. |
 

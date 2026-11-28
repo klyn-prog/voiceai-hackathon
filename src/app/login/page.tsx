@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ActionForm, SubmitButton } from "@/components/action-form";
+import { DemoButton } from "@/components/demo-button";
 import { Brand, Field, H1, Lead, Page, inputStyles } from "@/components/ui";
 import { logIn } from "./actions";
 
@@ -9,6 +10,9 @@ export default function LoginPage() {
       <Brand />
       <H1>Parents: log in</H1>
       <Lead>Welcome back.</Lead>
+      <div className="mb-6">
+        <DemoButton />
+      </div>
       <ActionForm action={logIn}>
         <Field label="Email address">
           <input name="email" type="email" inputMode="email" autoComplete="email" required className={inputStyles} />

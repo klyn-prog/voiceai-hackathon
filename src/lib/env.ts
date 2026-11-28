@@ -14,6 +14,8 @@ export const env = {
   },
   /** Set COOKIE_SECURE=true once the app is served over https. */
   cookieSecure: () => process.env.COOKIE_SECURE === "true",
+  /** Shows a "Try the demo" button that skips login. For local testing and judges only. */
+  demoLogin: () => process.env.DEMO_LOGIN === "true",
   inviteCodesRequired: () => process.env.INVITE_CODES_REQUIRED === "true",
   adminEmails: () =>
     (process.env.ADMIN_EMAILS ?? "")

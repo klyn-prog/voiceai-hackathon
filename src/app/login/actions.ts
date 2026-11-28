@@ -2,6 +2,8 @@
 
 import { redirect } from "next/navigation";
 import { hashPassword, verifyPassword } from "@/lib/crypto";
+import { ensureDemoAccount } from "@/lib/demo";
+import { env } from "@/lib/env";
 import { firstError, type FormState } from "@/lib/forms";
 import { endSession, startSession, unlockParentArea } from "@/lib/session";
 import { store } from "@/lib/store";
@@ -53,6 +55,14 @@ export async function logIn(_prev: FormState, formData: FormData): Promise<FormS
   // They just typed their password, so the parent area starts unlocked.
   await unlockParentArea(parent.id);
   redirect("/start");
+}
+
+/** Logs straight in to the demo family, with no email or password. Only works when DEMO_LOGIN=true. */
+export async function demoLogin() {
+  if (!env.demoLogin()) redirect("/login");
+  const id = ensureDemoAccount(store());
+  await startSession(id);
+  redirect("/play");
 }
 
 export async function signOut() {

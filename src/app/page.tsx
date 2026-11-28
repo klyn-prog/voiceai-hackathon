@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { appConfig } from "@/config/app";
 import { Brand, ButtonLink, Card, Page } from "@/components/ui";
+import { DemoButton } from "@/components/demo-button";
 import { getUser } from "@/lib/session";
 
 export default function Home() {
@@ -26,6 +27,7 @@ export default function Home() {
         </ul>
       </Card>
       <div className="space-y-3">
+        <DemoButton />
         <ButtonLink href="/signup">Parents: create an account</ButtonLink>
         <ButtonLink href="/login" variant="secondary">
           Log in
