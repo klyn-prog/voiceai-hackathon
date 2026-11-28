@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Lexend, Nunito } from "next/font/google";
+import { DM_Sans, Fredoka, Lexend } from "next/font/google";
 import { appConfig } from "@/config/app";
 import "./globals.css";
 
-const nunito = Nunito({ variable: "--font-nunito", subsets: ["latin"] });
+// Fredoka: logo, headings and buttons. DM Sans: body text.
+const fredoka = Fredoka({ variable: "--font-fredoka", subsets: ["latin"], weight: ["500", "600", "700"] });
+const dmSans = DM_Sans({ variable: "--font-dmsans", subsets: ["latin"] });
 // Dyslexia-friendly reading option (switched on per device in Settings).
 const lexend = Lexend({ variable: "--font-lexend", subsets: ["latin"] });
 
@@ -18,7 +20,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#fff8f0",
+  themeColor: "#fff4e6",
 };
 
 // Runs before the first paint, so the chosen reading font never "flashes".
@@ -26,7 +28,11 @@ const applyReadingFont = `try{if(localStorage.getItem("cc_font")==="lexend")docu
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-SG" className={`${nunito.variable} ${lexend.variable} antialiased`} suppressHydrationWarning>
+    <html
+      lang="en-SG"
+      className={`${fredoka.variable} ${dmSans.variable} ${lexend.variable} antialiased`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: applyReadingFont }} />
       </head>

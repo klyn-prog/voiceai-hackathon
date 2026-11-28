@@ -1,68 +1,85 @@
 /* =====================================================================
-   ChitChamp theme — every colour, font, size, spacing and motion setting
-   lives here. Change a value once and it updates the whole app.
-   See it all on one page at /design.
+   ChitChamp theme (look v2). Every colour, font, size, spacing and
+   motion setting lives here. See it all on one page at /design.
 
-   Contrast (WCAG AA needs 4.5:1 for text). Checked pairs:
-     ink on cream 14.7 · ink-soft on cream 7.4 · white on coral 5.6
-     coral on cream 5.3 · white on teal 6.1 · ink on amber 12.8
-     white on violet 7.7 · white on sky 6.8 · white on gold-ink 7.3
+   The look: solid colour blocks on cream, deep ink instead of grey,
+   chunky Fredoka headings, Chip the mascot. No pastel washes or gradients.
+
+   Contrast (WCAG AA needs 4.5:1 for normal text). Checked pairs:
+     ink on cream 15.6 · ink-soft on cream 6.2 · white on coral 5.1
+     ink on coral-block 5.0 · ink on mustard 9.5 · ink on mint 8.3
+     white on navy 11.7 · white on plum 12.1 · white on blue 5.4
+     white on violet 5.6 · white on pink 4.7 · white on rust 5.7
+     white on leaf 5.1 · white on teal 6.1 · ink on sand 9.9
    ===================================================================== */
 
 :root {
-  /* ---------- Colours ---------- */
-  --cc-cream: #fff8f0;        /* page background */
-  --cc-surface: #ffffff;      /* cards */
-  --cc-ink: #1f2430;          /* main text */
-  --cc-ink-soft: #4b5262;     /* secondary text */
-  --cc-line: #eadfd3;         /* borders */
+  /* ---------- Base ---------- */
+  --cc-cream: #fff4e6;        /* page background */
+  --cc-surface: #ffffff;      /* the few true cards */
+  --cc-ink: #161a3a;          /* text, the mic button, strong contrast */
+  --cc-ink-soft: #555a73;     /* secondary text */
+  --cc-line: #ead9c4;         /* hairlines (use sparingly) */
 
-  --cc-coral: #b83e2c;        /* primary actions */
-  --cc-coral-bright: #f26b4f; /* decoration only, never text */
-  --cc-coral-soft: #ffe3dc;
-  --cc-coral-ink: #8a2b1d;    /* coral text on coral-soft */
+  /* ---------- Brand & meaning ---------- */
+  --cc-coral: #c63f24;        /* "do this": buttons, active tab (white text) */
+  --cc-coral-edge: #8e2c1e;   /* the pressable bottom edge of coral buttons */
+  --cc-coral-bright: #f05a3c; /* brand blocks: splash, Chip, big panels (ink text) */
+  --cc-coral-soft: #ffe0d6;
+  --cc-coral-ink: #8e2c1e;
 
-  --cc-teal: #0f6e6a;         /* secondary actions, "your turn" */
-  --cc-teal-soft: #d8f1ef;
+  --cc-teal: #0f6e6a;         /* "you": teal buttons (white text) */
+  --cc-teal-edge: #0a4f4c;
+  --cc-mint: #5cc8a5;         /* "you": your turn, strengths (ink text) */
+  --cc-teal-soft: #d6f2e8;
 
-  --cc-sun: #f5b82e;          /* XP, stars (with ink text) */
-  --cc-sun-soft: #fff1cc;
-  --cc-amber: #ffe7a8;        /* timer's last minute — calm, never red */
+  --cc-sun: #f8b648;          /* rewards: XP, stars, streak (ink text) */
+  --cc-sun-soft: #fff0cc;
+  --cc-amber: #ffe2a0;        /* the timer's last minute: calm, never red */
   --cc-amber-line: #c98a00;
   --cc-gold-ink: #7a4d00;
 
-  --cc-violet: #5b3fa8;
-  --cc-violet-soft: #ece6ff;
-  --cc-sky: #1c5d99;
-  --cc-sky-soft: #e1eefb;
-  --cc-leaf: #2f6b1e;
-  --cc-leaf-soft: #e3f2da;
+  /* ---------- Theme colours (one per exam theme; see src/config/themes.ts) ---------- */
+  --cc-navy: #22385f;
+  --cc-plum: #4a2c43;
+  --cc-rust: #b2412a;
+  --cc-pink: #c93f72;
+  --cc-blue: #2563d9;
+  --cc-violet: #6f4fd8;       /* also the Story Vault */
+  --cc-leaf: #2e7d32;
+  --cc-sand: #d9c3a5;
+
+  --cc-violet-soft: #ebe5ff;
+  --cc-sky: var(--cc-blue);
+  --cc-sky-soft: #e1ebfd;
+  --cc-leaf-soft: #e2f2dc;
 
   --cc-focus: #1d4ed8;
 
   /* Story Card rarity frames (always shown with a text label + icon too) */
   --cc-rarity-common: #8a8f99;
-  --cc-rarity-rare: var(--cc-sky);
+  --cc-rarity-rare: var(--cc-blue);
   --cc-rarity-epic: var(--cc-violet);
   --cc-rarity-legendary: #c98a00;
 
   /* ---------- Type ---------- */
-  --cc-font-body: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+  --cc-font-display: var(--font-fredoka), ui-rounded, system-ui, sans-serif; /* logo, headings, buttons */
+  --cc-font-body: var(--font-dmsans), system-ui, sans-serif;                 /* everything else */
   --cc-letter-spacing: 0;
   --cc-word-spacing: 0;
-  --cc-line-height: 1.55;
+  --cc-line-height: 1.5;
 
   /* ---------- Shape & depth ---------- */
   --cc-radius-sm: 0.75rem;
   --cc-radius-md: 1rem;
   --cc-radius-lg: 1.5rem;
   --cc-radius-xl: 2rem;
-  --cc-shadow-card: 0 1px 2px rgb(31 36 48 / 0.06), 0 4px 16px rgb(31 36 48 / 0.06);
-  --cc-shadow-lift: 0 8px 28px rgb(31 36 48 / 0.14);
+  --cc-shadow-card: 0 6px 20px rgb(22 26 58 / 0.07);
+  --cc-shadow-lift: 0 14px 34px rgb(22 26 58 / 0.18);
 
   /* ---------- Motion ---------- */
   --cc-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --cc-duration: 220ms;
+  --cc-duration: 200ms;
   --cc-duration-slow: 600ms;
 }
 
@@ -74,7 +91,6 @@
   --cc-line-height: 1.7;
 }
 
-/* Respect the device's "reduce motion" setting everywhere. */
 @media (prefers-reduced-motion: reduce) {
   :root {
     --cc-duration: 1ms;
@@ -82,7 +98,7 @@
   }
 }
 
-/* Make tokens available as Tailwind classes, e.g. bg-coral, text-ink-soft, rounded-card */
+/* Tokens as Tailwind classes, e.g. bg-coral, text-ink-soft, font-display, rounded-card */
 @theme inline {
   --color-cream: var(--cc-cream);
   --color-surface: var(--cc-surface);
@@ -90,10 +106,13 @@
   --color-ink-soft: var(--cc-ink-soft);
   --color-line: var(--cc-line);
   --color-coral: var(--cc-coral);
+  --color-coral-edge: var(--cc-coral-edge);
   --color-coral-bright: var(--cc-coral-bright);
   --color-coral-soft: var(--cc-coral-soft);
   --color-coral-ink: var(--cc-coral-ink);
   --color-teal: var(--cc-teal);
+  --color-teal-edge: var(--cc-teal-edge);
+  --color-mint: var(--cc-mint);
   --color-teal-soft: var(--cc-teal-soft);
   --color-sun: var(--cc-sun);
   --color-sun-soft: var(--cc-sun-soft);
@@ -101,14 +120,21 @@
   --color-amber: var(--cc-amber);
   --color-amber-line: var(--cc-amber-line);
   --color-gold-ink: var(--cc-gold-ink);
+  --color-navy: var(--cc-navy);
+  --color-plum: var(--cc-plum);
+  --color-rust: var(--cc-rust);
+  --color-pink: var(--cc-pink);
+  --color-blue: var(--cc-blue);
   --color-violet: var(--cc-violet);
   --color-violet-soft: var(--cc-violet-soft);
-  --color-sky: var(--cc-sky);
-  --color-sky-soft: var(--cc-sky-soft);
   --color-leaf: var(--cc-leaf);
   --color-leaf-soft: var(--cc-leaf-soft);
+  --color-sand: var(--cc-sand);
+  --color-sky: var(--cc-sky);
+  --color-sky-soft: var(--cc-sky-soft);
 
   --font-sans: var(--cc-font-body);
+  --font-display: var(--cc-font-display);
 
   --radius-card: var(--cc-radius-lg);
   --radius-pill: 999px;

@@ -37,7 +37,7 @@ async function Admin() {
       </p>
 
       <Card className="mb-6">
-        <h2 className="mb-1 text-lg font-extrabold">Invite codes</h2>
+        <h2 className="mb-1 text-lg font-display font-bold">Invite codes</h2>
         <p className="mb-4 text-ink-soft">
           Invite-only sign-up is currently <strong>{required ? "ON" : "OFF"}</strong>.{" "}
           {required

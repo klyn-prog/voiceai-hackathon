@@ -16,6 +16,23 @@ body {
   word-spacing: var(--cc-word-spacing);
 }
 
+/* Headings and buttons use the chunky display font (Fredoka). */
+h1, h2, h3, h4, button, .font-display {
+  font-family: var(--cc-font-display);
+  letter-spacing: 0;
+}
+h1, h2, h3, h4 { text-wrap: balance; }
+
+/* Chunky "pressable" button: a solid bottom edge that sinks when tapped. */
+.cc-press {
+  box-shadow: 0 4px 0 var(--cc-press-edge, var(--cc-coral-edge));
+  transition: transform 80ms ease, box-shadow 80ms ease, filter var(--cc-duration);
+}
+.cc-press:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 var(--cc-press-edge, var(--cc-coral-edge));
+}
+
 :focus-visible {
   outline: 3px solid var(--cc-focus);
   outline-offset: 2px;

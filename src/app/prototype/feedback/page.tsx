@@ -1,6 +1,9 @@
 import Link from "next/link";
+import { Check, Heart, Lightbulb } from "lucide-react";
+import { Chip } from "@/components/art/chip";
 import { ThemeArt } from "@/components/art/theme-art";
 import { StarRating } from "@/components/ds/stars";
+import { Bubble } from "@/components/ds/turn";
 import { buttonStyles } from "@/components/ui";
 import { getPersona } from "@/config/personas";
 import { fakeCards, fakeFeedback, fakeTranscript } from "@/prototype/data";
@@ -13,118 +16,107 @@ export default function PrototypeFeedback() {
   const suggested = fakeCards.find((c) => c.id === f.storySuggestion.cardId)!;
 
   return (
-    <main className="mx-auto max-w-md px-4 pb-16 pt-5">
-      <CelebrateOnce message={`🎉 Session complete! +${totalXp} XP`} />
+    <main className="mx-auto max-w-md pb-12">
+      <CelebrateOnce message={`Session complete! +${totalXp} XP`} />
 
-      <section className="rounded-card bg-surface p-5 text-center shadow-card">
-        <p className="text-sm font-bold uppercase tracking-wide text-ink-soft">Your conversation</p>
-        <div className="mt-2 flex justify-center">
-          <StarRating value={f.overall} size={36} />
-        </div>
-        <p className="mt-2 text-sm text-ink-soft">Rubric-inspired practice feedback — not an official PSLE mark.</p>
-      </section>
+      {/* Chip cheers on a mustard header */}
+      <header className="flex flex-col items-center gap-2 rounded-b-[2.25rem] bg-sun px-4 pb-6 pt-5 text-ink">
+        <Chip mood="cheering" size={110} decorative />
+        <h1 className="font-display text-[1.9rem] font-bold leading-none">Great chat, Mei!</h1>
+        <StarRating value={f.overall} size={30} />
+        <p className="text-center text-sm font-medium">Practice feedback inspired by the PSLE format, not an official mark.</p>
+      </header>
 
-      <section className="mt-4 rounded-card border-2 border-teal bg-teal-soft p-4">
-        <h2 className="mb-2 text-lg font-extrabold text-teal">🌟 What you did well</h2>
-        <ul className="space-y-2">
-          {f.strengths.map((s) => (
-            <li key={s} className="flex gap-2">
-              <span aria-hidden className="font-extrabold text-teal">✓</span>
-              {s}
-            </li>
-          ))}
-        </ul>
-      </section>
+      <div className="flex flex-col gap-3 px-4 pt-5">
+        <section className="flex gap-3 rounded-[1.5rem] bg-mint p-4 text-ink">
+          <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-ink text-white">
+            <Check size={22} strokeWidth={3} aria-hidden />
+          </span>
+          <div>
+            <h2 className="font-display text-lg font-semibold leading-tight">You did well</h2>
+            <ul className="mt-1 flex flex-col gap-1">
+              {f.strengths.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
-      <section className="mt-4 rounded-card border-2 border-amber-line bg-sun-soft p-4">
-        <h2 className="mb-1 text-lg font-extrabold text-gold-ink">💡 One thing to try next time</h2>
-        <p className="font-extrabold">{f.improve.title}</p>
-        <p className="mt-1">{f.improve.tip}</p>
-      </section>
+        <section className="flex gap-3 rounded-[1.5rem] bg-surface p-4 shadow-[inset_0_0_0_3px_var(--cc-sun)]">
+          <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-sun text-ink">
+            <Lightbulb size={22} strokeWidth={2.6} aria-hidden />
+          </span>
+          <div>
+            <h2 className="font-display text-lg font-semibold leading-tight">Try next time</h2>
+            <p className="mt-1 font-semibold">{f.improve.title}</p>
+            <p className="text-ink-soft">{f.improve.tip}</p>
+          </div>
+        </section>
 
-      {/* Story suggestion */}
-      <section className="mt-4 flex gap-3 overflow-hidden rounded-card border border-line bg-surface p-3 shadow-card">
-        <ThemeArt theme={suggested.themes[0]} className="h-24 w-20 shrink-0 rounded-2xl" />
-        <div>
-          <p className="text-sm font-bold text-ink-soft">{f.storySuggestion.when}</p>
-          <p className="font-extrabold">{f.storySuggestion.text}</p>
-          <Link href="/prototype/vault" className="mt-1 inline-block text-sm font-bold text-coral underline">
-            Open Story Vault
-          </Link>
-        </div>
-      </section>
-
-      <section className="mt-4 rounded-card border border-line bg-surface p-4">
-        <h2 className="mb-3 text-lg font-extrabold">How you did on each skill</h2>
-        <ul className="space-y-2">
-          {f.skills.map((s) => (
-            <li key={s.label} className="flex flex-wrap items-center justify-between gap-1">
-              <span className="font-bold">{s.label}</span>
-              <StarRating value={s.stars} size={18} />
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="mt-4 rounded-card border border-line bg-surface p-4">
-        <h2 className="mb-1 text-lg font-extrabold">XP earned</h2>
-        <ul className="divide-y divide-line">
-          {f.xpEarned.map((x) => (
-            <li key={x.label} className="flex justify-between py-1.5">
-              <span>{x.label}</span>
-              <span className="font-extrabold text-gold-ink">+{x.xp} XP</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="mt-4 rounded-card border border-line bg-surface p-4">
-        <h2 className="mb-1 text-lg font-extrabold">Your conversation</h2>
-        <p className="mb-3 text-sm text-ink-soft">
-          <span className="font-bold text-teal">✓ Strong moments</span> and{" "}
-          <span className="font-bold text-gold-ink">💡 tips</span> are marked.
-        </p>
-        <ol className="space-y-3">
-          {fakeTranscript.map((line, i) => (
-            <li key={i}>
-              <p className="text-xs font-bold uppercase tracking-wide text-ink-soft">
-                {line.speaker === "examiner" ? persona.name : "You"}
-              </p>
-              <p
-                className={
-                  line.mark?.kind === "strong"
-                    ? "rounded-2xl border-l-4 border-teal bg-teal-soft p-3"
-                    : line.mark?.kind === "tip"
-                      ? "rounded-2xl border-l-4 border-dashed border-amber-line bg-sun-soft p-3"
-                      : line.speaker === "examiner"
-                        ? "text-ink-soft"
-                        : ""
-                }
-              >
-                {line.text}
-                {line.mark && (
-                  <span
-                    className={`mt-1 block text-sm font-extrabold ${
-                      line.mark.kind === "strong" ? "text-teal" : "text-gold-ink"
-                    }`}
-                  >
-                    {line.mark.kind === "strong" ? "✓ Strong moment: " : "💡 Try this: "}
-                    {line.mark.note}
-                  </span>
-                )}
-              </p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <div className="mt-6 space-y-3">
-        <Link href="/prototype/drill" className={buttonStyles.primary}>
-          Try another photo
+        <Link href="/prototype/vault" className="flex gap-3 overflow-hidden rounded-[1.5rem] bg-violet p-3 text-white">
+          <ThemeArt theme={suggested.themes[0]} className="h-24 w-20 shrink-0 rounded-2xl" />
+          <div className="py-1">
+            <h2 className="flex items-center gap-1.5 font-display text-lg font-semibold leading-tight">
+              <Heart size={18} strokeWidth={2.6} aria-hidden /> Story idea
+            </h2>
+            <p className="mt-1 text-sm">{f.storySuggestion.text}</p>
+          </div>
         </Link>
-        <Link href="/prototype/home" className={buttonStyles.secondary}>
-          Back to home
+
+        <Link href="/prototype/home" className={`${buttonStyles.ink} mt-2`}>
+          Collect +{totalXp} XP
         </Link>
+
+        {/* The details, tucked away so the first view stays light */}
+        <details className="group rounded-[1.5rem] bg-surface p-4 shadow-card">
+          <summary className="cursor-pointer list-none text-center font-display font-semibold text-ink-soft underline underline-offset-4">
+            See the full conversation and skills
+          </summary>
+          <div className="mt-4 flex flex-col gap-5">
+            <section>
+              <h3 className="mb-2 font-display text-lg font-semibold">Each skill</h3>
+              <ul className="flex flex-col gap-2">
+                {f.skills.map((s) => (
+                  <li key={s.label} className="flex flex-wrap items-center justify-between gap-1">
+                    <span className="font-medium">{s.label}</span>
+                    <StarRating value={s.stars} size={18} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+            <section>
+              <h3 className="mb-1 font-display text-lg font-semibold">XP earned</h3>
+              <ul>
+                {f.xpEarned.map((x) => (
+                  <li key={x.label} className="flex justify-between py-1">
+                    <span>{x.label}</span>
+                    <span className="font-display font-semibold text-gold-ink">+{x.xp} XP</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+            <section className="flex flex-col gap-2.5">
+              <h3 className="font-display text-lg font-semibold">Your conversation</h3>
+              {fakeTranscript.map((line, i) => (
+                <div key={i} className={`flex flex-col ${line.speaker === "child" ? "items-end" : "items-start"}`}>
+                  <Bubble who={line.speaker === "examiner" ? "examiner" : "you"} name={line.speaker === "examiner" ? persona.name : "You"}>
+                    {line.text}
+                  </Bubble>
+                  {line.mark && (
+                    <p
+                      className={`mt-1 max-w-[85%] rounded-pill px-3 py-1 text-sm font-semibold ${
+                        line.mark.kind === "strong" ? "bg-mint text-ink" : "bg-sun-soft text-ink"
+                      }`}
+                    >
+                      {line.mark.kind === "strong" ? "✓ Strong moment: " : "💡 Try this: "}
+                      {line.mark.note}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </section>
+          </div>
+        </details>
       </div>
     </main>
   );

@@ -73,7 +73,7 @@ export function CountdownTimer({
             cy="50"
             r={r}
             fill="none"
-            stroke={amber ? "var(--cc-amber-line)" : "var(--cc-teal)"}
+            stroke={amber ? "var(--cc-amber-line)" : "var(--cc-coral)"}
             strokeWidth="6"
             strokeLinecap="round"
             strokeDasharray={circ}
@@ -82,10 +82,10 @@ export function CountdownTimer({
           />
         </svg>
         <div className="relative text-center">
-          <div className="font-extrabold tabular-nums leading-none" style={{ fontSize: size * 0.24 }}>
+          <div className="font-display font-bold tabular-nums leading-none" style={{ fontSize: size * 0.24 }}>
             {mmss(left)}
           </div>
-          <div className="mt-1 text-sm font-bold text-ink-soft">{amber ? "Last minute" : label}</div>
+          <div className="mt-1 font-display text-sm font-semibold text-ink-soft">{amber ? "Last minute" : label}</div>
         </div>
       </div>
       <span className="sr-only" aria-live="polite">

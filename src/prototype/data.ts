@@ -155,3 +155,13 @@ export const fakeFeedback = {
 };
 
 export const coveredThemes: ThemeId[] = ["kindness", "community", "responsibility", "school", "environment", "family", "food"];
+
+/** How practised each theme is (0–100), for the Progress screen. */
+export const fakeThemeProgress: Partial<Record<ThemeId, number>> = {
+  food: 60,
+  community: 55,
+  environment: 35,
+  kindness: 80,
+  technology: 10,
+  sports: 20,
+};

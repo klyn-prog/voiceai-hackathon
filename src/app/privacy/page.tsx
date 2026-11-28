@@ -6,7 +6,7 @@ export const metadata = { title: `Privacy notice — ${appConfig.name}` };
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="mb-6">
-      <h2 className="mb-2 text-lg font-extrabold">{title}</h2>
+      <h2 className="mb-2 text-lg font-display font-bold">{title}</h2>
       <div className="space-y-2">{children}</div>
     </section>
   );

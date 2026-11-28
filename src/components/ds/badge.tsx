@@ -1,59 +1,55 @@
+import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { themeById, type ThemeId } from "@/config/themes";
 
 const TONES = {
-  neutral: "bg-cream text-ink border-line",
-  coral: "bg-coral-soft text-coral-ink border-coral-soft",
-  teal: "bg-teal-soft text-teal border-teal-soft",
-  sun: "bg-sun-soft text-gold-ink border-sun-soft",
-  violet: "bg-violet-soft text-violet border-violet-soft",
-  sky: "bg-sky-soft text-sky border-sky-soft",
-  leaf: "bg-leaf-soft text-leaf border-leaf-soft",
+  neutral: "bg-surface text-ink",
+  coral: "bg-coral text-white",
+  mint: "bg-mint text-ink",
+  sun: "bg-sun text-ink",
+  ink: "bg-ink text-white",
+  violet: "bg-violet text-white",
 } as const;
 
 export type BadgeTone = keyof typeof TONES;
 
-export function Badge({
-  children,
-  tone = "neutral",
-  icon,
-}: {
-  children: ReactNode;
-  tone?: BadgeTone;
-  icon?: ReactNode;
-}) {
+export function Badge({ children, tone = "neutral", icon }: { children: ReactNode; tone?: BadgeTone; icon?: ReactNode }) {
   return (
-    <span
-      className={`inline-flex items-center gap-1 rounded-pill border px-2.5 py-0.5 text-sm font-bold ${TONES[tone]}`}
-    >
-      {icon && <span aria-hidden>{icon}</span>}
+    <span className={`inline-flex items-center gap-1 rounded-pill px-2.5 py-1 font-display text-sm font-semibold ${TONES[tone]}`}>
+      {icon && <span aria-hidden className="inline-flex">{icon}</span>}
       {children}
     </span>
   );
 }
 
-export function ThemeTag({ theme, muted = false }: { theme: ThemeId; muted?: boolean }) {
+/** A small tag in the theme's own colour. */
+export function ThemeTag({ theme }: { theme: ThemeId }) {
   const t = themeById(theme);
   return (
-    <Badge tone={muted ? "neutral" : "teal"} icon={t.emoji}>
+    <span
+      className="inline-flex items-center rounded-pill px-2.5 py-0.5 font-display text-xs font-semibold"
+      style={{ background: t.color, color: t.ink }}
+    >
       {t.label}
-    </Badge>
+    </span>
   );
 }
 
-/** A friendly "achievement" badge, e.g. "Gave a reason". */
-export function HabitBadge({ label, icon, earned = true }: { label: string; icon: string; earned?: boolean }) {
+/** A habit badge for the trophy case, e.g. "Gave a reason". */
+export function HabitBadge({ label, Icon, earned = true, color = "var(--cc-sun)" }: {
+  label: string;
+  Icon: LucideIcon;
+  earned?: boolean;
+  color?: string;
+}) {
   return (
-    <div
-      className={`flex w-24 flex-col items-center gap-1 text-center text-xs font-bold ${earned ? "text-ink" : "text-ink-soft"}`}
-    >
+    <div className={`flex w-20 flex-col items-center gap-1.5 text-center text-xs font-semibold ${earned ? "text-ink" : "text-ink-soft"}`}>
       <span
         aria-hidden
-        className={`grid size-14 place-items-center rounded-full border-4 text-2xl ${
-          earned ? "border-sun bg-sun-soft" : "border-dashed border-line bg-surface grayscale"
-        }`}
+        className={`grid size-16 place-items-center rounded-2xl ${earned ? "text-ink" : "border-[3px] border-dashed border-line bg-cream text-ink-soft"}`}
+        style={earned ? { background: color, boxShadow: "inset 0 -4px 0 rgb(0 0 0 / 0.12)" } : undefined}
       >
-        {icon}
+        <Icon size={28} strokeWidth={2.4} />
       </span>
       {label}
       <span className="sr-only">{earned ? "(earned)" : "(not earned yet)"}</span>

@@ -3,11 +3,25 @@
 import { useEffect, useState } from "react";
 import { Celebration } from "@/components/ds/celebration";
 import { NewCardReveal } from "@/components/ds/story-card";
-import { MicIndicator, TurnBanner, type Turn } from "@/components/ds/turn";
+import { SpeakingDock, type Turn } from "@/components/ds/turn";
 import { Examiner } from "@/components/examiner/examiner";
 import { buttonStyles } from "@/components/ui";
 import { getPersona, type ExaminerState } from "@/config/personas";
 import { fakeNewCard } from "@/prototype/data";
+
+function useWobble(speed = 120) {
+  const [v, setV] = useState(0);
+  useEffect(() => {
+    let raf = 0;
+    const tick = (t: number) => {
+      setV(0.3 + 0.6 * Math.abs(Math.sin(t / speed) * Math.cos(t / (speed * 2.6))));
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [speed]);
+  return v;
+}
 
 export function AnimationDemos() {
   const [celebrate, setCelebrate] = useState(false);
@@ -20,59 +34,40 @@ export function AnimationDemos() {
       <button type="button" className={buttonStyles.secondary} onClick={() => setReveal(true)}>
         Play new-card reveal
       </button>
-      {celebrate && <Celebration message="🎉 +40 XP!" onDone={() => setCelebrate(false)} />}
+      {celebrate && <Celebration message="+40 XP!" onDone={() => setCelebrate(false)} />}
       {reveal && <NewCardReveal card={fakeNewCard} onClose={() => setReveal(false)} />}
     </div>
   );
 }
 
-/** Shows the examiner in each animation state, with a talking mouth for "speaking". */
+/** The examiner in each animation state, with a talking mouth for "speaking". */
 export function ExaminerStates() {
   const persona = getPersona();
-  const [mouth, setMouth] = useState(0);
-  useEffect(() => {
-    let raf = 0;
-    const tick = (t: number) => {
-      setMouth(0.3 + 0.7 * Math.abs(Math.sin(t / 90) * Math.sin(t / 230)));
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, []);
+  const mouth = useWobble(90);
   const states: ExaminerState[] = ["idle", "listening", "thinking", "speaking"];
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
       {states.map((s) => (
-        <figure key={s} className="flex flex-col items-center rounded-card border border-line bg-surface p-2">
+        <figure key={s} className="flex flex-col items-center rounded-card bg-surface p-2 shadow-card">
           <Examiner persona={persona} state={s} mouth={s === "speaking" ? mouth : 0} size={130} />
-          <figcaption className="font-extrabold capitalize">{s}</figcaption>
+          <figcaption className="font-display font-semibold capitalize">{s}</figcaption>
         </figure>
       ))}
     </div>
   );
 }
 
-export function TurnDemos() {
-  const turns: Turn[] = ["examiner", "you", "thinking", "paused"];
-  const [level, setLevel] = useState(0);
-  useEffect(() => {
-    let raf = 0;
-    const tick = (t: number) => {
-      setLevel(0.25 + 0.6 * Math.abs(Math.sin(t / 120) * Math.cos(t / 310)));
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, []);
+/** The speaking dock in each turn state. */
+export function DockDemos() {
+  const level = useWobble();
+  const turns: Turn[] = ["you", "examiner", "thinking", "paused"];
   return (
-    <div className="space-y-3">
+    <div className="grid gap-4 sm:grid-cols-2">
       {turns.map((t) => (
-        <TurnBanner key={t} turn={t} />
+        <div key={t} className="overflow-hidden rounded-[2rem]">
+          <SpeakingDock turn={t} level={t === "you" ? level : 0} />
+        </div>
       ))}
-      <div className="flex flex-wrap gap-6 pt-2">
-        <MicIndicator level={level} active />
-        <MicIndicator level={0} active={false} />
-      </div>
     </div>
   );
 }

@@ -1,13 +1,17 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { Lock } from "lucide-react";
 import { Suspense } from "react";
+import { CardsArt, PhotoArt } from "@/components/art/home-art";
+import { ThemeIllustration } from "@/components/art/theme-art";
 import { Avatar } from "@/components/avatar";
+import { Pill } from "@/components/ds/pills";
 import { ReadingFontToggle } from "@/components/ds/reading-font-toggle";
-import { Brand, Card, Loading, Page } from "@/components/ui";
+import { Brand, Loading, Page } from "@/components/ui";
 import { getActiveChild } from "@/lib/session";
 import { switchPlayer } from "../parent/actions";
 
-/** The child's home screen. Phase 2 replaces this with the real design. */
+/** The child's home screen. Activities open the prototype until Phases 3–4 make them real. */
 export default function ChildHomePage() {
   return (
     <Suspense fallback={<Loading />}>
@@ -26,34 +30,25 @@ async function ChildHome() {
       <div className="flex items-center justify-between">
         <Brand />
         <form action={switchPlayer}>
-          <button className="flex items-center gap-2 rounded-2xl border-2 border-line bg-surface px-3 py-1 font-bold">
-            <Avatar color={child.avatar} label="" initial={child.nickname[0]?.toUpperCase()} size={28} />
+          <button className="flex items-center gap-2 rounded-pill bg-surface py-1 pl-1 pr-3 font-display font-semibold shadow-card">
+            <Avatar color={child.avatar} label="" initial={child.nickname[0]?.toUpperCase()} size={30} />
             Switch
           </button>
         </form>
       </div>
-      <h1 className="mb-2 mt-8 text-3xl font-extrabold">Hi, {child.nickname}! 👋</h1>
-      <p className="mb-6 text-ink-soft">You&apos;re all set up. Practice activities are coming soon.</p>
-      <div className="space-y-4">
-        <Link href="/prototype/drill" className="block">
-          <Card>
-            <p className="text-lg font-extrabold">📸 Photo Drill</p>
-            <p className="text-ink-soft">Talk about a photo with a friendly examiner. Tap for a preview — the real thing arrives in Phase 3.</p>
-          </Card>
-        </Link>
-        <Link href="/prototype/vault" className="block">
-          <Card>
-            <p className="text-lg font-extrabold">📚 Story Vault</p>
-            <p className="text-ink-soft">Collect your own stories to use in the exam. Tap for a preview — coming in Phase 4.</p>
-          </Card>
-        </Link>
+      <h1 className="mt-8 font-display text-[2rem] font-bold leading-none">Hi {child.nickname}!</h1>
+      <p className="mb-6 mt-1 font-medium text-ink-soft">Ready for a chat? These open a preview for now.</p>
+      <div className="flex flex-col gap-3">
+        <Pill href="/prototype/drill" kicker="Preview" title="Photo Drill" bg="var(--cc-coral-bright)" ink="var(--cc-ink)" art={<PhotoArt className="h-full w-full" />} />
+        <Pill href="/prototype/vault" kicker="Preview" title="Story Vault" bg="var(--cc-violet)" ink="#fff" art={<CardsArt className="h-full w-full" />} />
+        <Pill href="/prototype/themes" kicker="Preview" title="Pick a theme" bg="var(--cc-mint)" ink="var(--cc-ink)" art={<ThemeIllustration theme="environment" className="h-full w-full" />} />
       </div>
       <div className="mt-6">
         <ReadingFontToggle />
       </div>
       <p className="mt-10 text-center">
-        <Link href="/parent" className="text-sm font-bold text-ink-soft underline underline-offset-4">
-          🔒 Parent area
+        <Link href="/parent" className="inline-flex items-center gap-1 font-display font-semibold text-ink-soft underline underline-offset-4">
+          <Lock size={16} strokeWidth={2.6} aria-hidden /> Parent area
         </Link>
       </p>
     </Page>

@@ -36,7 +36,7 @@ export function ReadingFontToggle() {
       className="flex w-full items-center justify-between gap-3 rounded-2xl border-2 border-line bg-surface px-4 py-3 text-left"
     >
       <span>
-        <span className="block font-extrabold">Easy-read font</span>
+        <span className="block font-display font-semibold">Easy-read font</span>
         <span className="block text-sm text-ink-soft">A dyslexia-friendly font with more space between letters</span>
       </span>
       <span
@@ -44,7 +44,7 @@ export function ReadingFontToggle() {
         className={`relative h-8 w-14 shrink-0 rounded-pill transition-colors ${on ? "bg-teal" : "bg-line"}`}
       >
         <span
-          className={`absolute top-1 grid size-6 place-items-center rounded-full bg-white text-xs font-extrabold transition-all ${
+          className={`absolute top-1 grid size-6 place-items-center rounded-full bg-white text-xs font-display font-semibold transition-all ${
             on ? "left-7 text-teal" : "left-1 text-ink-soft"
           }`}
         >

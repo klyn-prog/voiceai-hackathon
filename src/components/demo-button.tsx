@@ -7,8 +7,8 @@ export function DemoButton() {
   if (!env.demoLogin()) return null;
   return (
     <form action={demoLogin}>
-      <button type="submit" className={`${buttonStyles.primary} bg-teal`}>
-        ▶ Try the demo — no login needed
+      <button type="submit" className={buttonStyles.teal}>
+        Try the demo — no login needed
       </button>
     </form>
   );

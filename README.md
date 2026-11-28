@@ -11,19 +11,21 @@ Children practise the exam's *Stimulus-Based Conversation*: they look at a real 
 Built in phases.
 - **Phase 1 (done):** parent accounts, consent, child profiles, parent PIN, invite codes, and real data deletion.
 - **Phase 2 (done):** design system and a clickable prototype of the main screens, using fake data. No login is needed to see them:
-  - **`/prototype`**: home, photo drill with the prep timer, live conversation with the examiner, feedback, and Story Vault.
+  - **`/prototype`**: splash, home, theme picker, photo drill with the prep timer, live conversation with the examiner, feedback, Story Vault and progress.
   - **`/design`**: every colour, font and component on one page.
   - It can also be installed as a home-screen app (PWA).
 - **Coming next:** the Photo Drill with the real voice examiner → Story Vault → gamification and admin tools.
 
-## Look and feel
+## Look and feel (v2)
 
-- **Audience:** 11–12 year olds. Friendly and playful, but not babyish. Flat illustration, soft rounded shapes, bold readable type.
-- **One theme file:** `src/app/theme.css` holds every colour, font, size and animation setting. All text colours pass WCAG AA contrast, and right/wrong is never shown by colour alone.
-- **Easy-read option:** a dyslexia-friendly font (Lexend) can be switched on per device.
-- **Calm by design:** the timer turns amber in the last minute and never red or flashing. Celebrations are short and skippable, and all animation respects the device's "reduce motion" setting.
-- **Examiners are settings, not code:** each one is a file in `src/config/personas/`. The placeholder SVG art can be swapped for an illustrator's Rive animation later.
-- **Art:** all of it is original. Sources and licences are in `assets/README.md`.
+- **Chip, the mascot:** a speech bubble with big eyes, "the chit-chat champ". Chip guides children around the app, and Mrs Lim stays the examiner in the exam room.
+- **Type:** Fredoka Bold for the logo, headings and buttons, DM Sans for reading, and Lexend as the easy-read (dyslexia-friendly) option.
+- **Colour:** solid blocks on cream, with no tints or gradients. Coral means "do this", mint/teal means "you", sun means rewards, and each exam theme owns one bold colour. Every pairing passes WCAG AA, and right/wrong is never shown by colour alone.
+- **Shapes:** big pill cards with illustrations running off the edge, colourful theme tiles with "theme buddy" eyes, chunky buttons that sink when pressed, and a tab bar with a raised mic button.
+- **Calm by design:** the timer turns amber in the last minute and never red or flashing. Celebrations are short and skippable, and everything honours "reduce motion".
+- **One theme file:** `src/app/theme.css`. You can see everything at `/design`.
+- **Examiners are settings, not code:** each one is a file in `src/config/personas/`, and the placeholder art can be swapped for an illustrator's Rive animation.
+- **Art:** all original. Sources and licences are in `assets/README.md`.
 
 ## Privacy and safety by design
 

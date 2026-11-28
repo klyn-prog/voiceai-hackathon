@@ -42,14 +42,14 @@ async function Parent({ searchParams }: { searchParams: PageProps<"/parent">["se
       <p className="mb-5 text-sm text-ink-soft">Logged in as {account.user.email}</p>
       {saved && <Notice tone="success">{saved}</Notice>}
 
-      <h2 className="mb-3 text-lg font-extrabold">Your children</h2>
+      <h2 className="mb-3 text-lg font-display font-bold">Your children</h2>
       <div className="mb-4 space-y-3">
         {account.children.map((child) => (
           <Card key={child.id}>
             <div className="flex items-center gap-3">
               <Avatar color={child.avatar} label="" initial={child.nickname[0]?.toUpperCase()} size={48} />
               <div>
-                <p className="text-lg font-extrabold">{child.nickname}</p>
+                <p className="text-lg font-display font-bold">{child.nickname}</p>
                 <p className="text-sm text-ink-soft">{child.level === "P5" ? "Primary 5" : "Primary 6"}</p>
               </div>
             </div>
@@ -83,7 +83,7 @@ async function Parent({ searchParams }: { searchParams: PageProps<"/parent">["se
         </ButtonLink>
       )}
 
-      <h2 className="mb-3 mt-8 text-lg font-extrabold">Settings</h2>
+      <h2 className="mb-3 mt-8 text-lg font-display font-bold">Settings</h2>
       <div className="space-y-3">
         <ReadingFontToggle />
         <ButtonLink href="/parent/pin?from=settings" variant="secondary">
@@ -102,7 +102,7 @@ async function Parent({ searchParams }: { searchParams: PageProps<"/parent">["se
         </form>
       </div>
 
-      <h2 className="mb-3 mt-8 text-lg font-extrabold">Delete everything</h2>
+      <h2 className="mb-3 mt-8 text-lg font-display font-bold">Delete everything</h2>
       <Card>
         <p className="mb-3">
           This deletes your account, all your children&apos;s profiles, and all their practice data. It cannot be

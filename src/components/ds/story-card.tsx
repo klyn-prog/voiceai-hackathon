@@ -28,7 +28,7 @@ function RarityPill({ rarity }: { rarity: Rarity }) {
   const r = RARITY[rarity];
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-pill bg-surface px-2 py-0.5 text-xs font-extrabold ${r.text}`}
+      className={`inline-flex items-center gap-1 rounded-pill bg-surface px-2 py-0.5 text-xs font-display font-semibold ${r.text}`}
       style={{ boxShadow: `inset 0 0 0 2px ${r.frame}` }}
     >
       <span aria-hidden>{r.icon}</span>
@@ -88,7 +88,7 @@ export function StoryCard({ card, width = 220 }: { card: StoryCardData; width?: 
               </div>
             </div>
             <div className={`flex min-h-0 grow flex-col gap-1 ${compact ? "p-2.5" : "p-3"}`}>
-              <h3 className={`line-clamp-3 font-extrabold leading-tight ${compact ? "text-[0.95rem]" : "text-[1.05rem]"}`}>
+              <h3 className={`line-clamp-3 font-display font-bold leading-tight ${compact ? "text-[0.95rem]" : "text-[1.05rem]"}`}>
                 {card.title}
               </h3>
               <p className={`text-sm leading-snug text-ink-soft ${compact ? "line-clamp-2" : "line-clamp-3"}`}>
@@ -108,7 +108,7 @@ export function StoryCard({ card, width = 220 }: { card: StoryCardData; width?: 
             <div
               className={`flex h-full flex-col overflow-y-auto ${compact ? "gap-1 p-2.5 text-xs" : "gap-1.5 p-3 text-sm"}`}
             >
-              <p className="font-extrabold">{card.title}</p>
+              <p className="font-display font-bold">{card.title}</p>
               {(
                 [
                   ["Who", card.details.who],
@@ -119,7 +119,7 @@ export function StoryCard({ card, width = 220 }: { card: StoryCardData; width?: 
                 ] as const
               ).map(([k, v]) => (
                 <p key={k} className="leading-snug">
-                  <span className="font-extrabold text-coral-ink">{k}: </span>
+                  <span className="font-display font-semibold text-coral-ink">{k}: </span>
                   {v}
                 </p>
               ))}
@@ -151,7 +151,7 @@ export function NewCardReveal({ card, onClose }: { card: StoryCardData; onClose:
       onClick={onClose}
     >
       <div className="flex flex-col items-center gap-4" onClick={(e) => e.stopPropagation()}>
-        <p className="text-2xl font-extrabold text-white" style={{ animation: "cc-rise 400ms var(--cc-ease) both" }}>
+        <p className="font-display text-3xl font-bold text-white" style={{ animation: "cc-rise 400ms var(--cc-ease) both" }}>
           ✨ New Story Card! ✨
         </p>
         <div style={{ animation: "cc-pop 650ms var(--cc-ease) both" }}>
@@ -164,7 +164,7 @@ export function NewCardReveal({ card, onClose }: { card: StoryCardData; onClose:
           ref={closeRef}
           type="button"
           onClick={onClose}
-          className="min-h-12 rounded-2xl bg-surface px-6 font-extrabold text-ink"
+          className="cc-press min-h-[52px] rounded-pill bg-sun px-7 font-display text-lg font-semibold text-ink [--cc-press-edge:#c98a00]"
         >
           Awesome — continue
         </button>

@@ -1,44 +1,52 @@
 import Link from "next/link";
-import { SgScene, type SceneId } from "@/components/art/sg-scenes";
-import { Brand, Page } from "@/components/ui";
+import { Chip } from "@/components/art/chip";
+import { appConfig } from "@/config/app";
 
-const SCREENS: { href: string; title: string; body: string; scene: SceneId }[] = [
-  { href: "/prototype/home", title: "1. Home", body: "Streak, XP, today's practice", scene: "hdb" },
-  { href: "/prototype/drill", title: "2. Photo + prep time", body: "Full-screen photo, calm timer, notes", scene: "voiddeck" },
-  { href: "/prototype/live", title: "3. Live conversation", body: "Exam room, your turn / examiner speaking", scene: "field" },
-  { href: "/prototype/feedback", title: "4. Feedback", body: "Stars, strengths, one thing to improve", scene: "hawker" },
-  { href: "/prototype/vault", title: "5. Story Vault", body: "Story Cards, theme map, new card reveal", scene: "mrt" },
+const SCREENS: [string, string][] = [
+  ["/prototype/home", "Home"],
+  ["/prototype/themes", "Pick a theme"],
+  ["/prototype/drill", "Photo + prep time"],
+  ["/prototype/live", "Live conversation"],
+  ["/prototype/feedback", "Feedback"],
+  ["/prototype/vault", "Story Vault"],
+  ["/prototype/progress", "Progress"],
 ];
 
-export default function PrototypeHub() {
+/** The prototype's front door, styled as the app's splash screen. */
+export default function PrototypeSplash() {
   return (
-    <Page>
-      <Brand />
-      <h1 className="mb-2 mt-6 text-2xl font-extrabold">Clickable prototype</h1>
-      <p className="mb-5 text-ink-soft">
-        A look-and-feel preview of the main screens with pretend data. The voice examiner isn&apos;t connected yet — the
-        conversation is acted out automatically.
+    <main className="mx-auto flex min-h-[calc(100dvh-36px)] max-w-md flex-col items-center bg-coral-bright px-6 pb-10 pt-14 text-ink">
+      <Chip mood="hello" size={170} />
+      <h1 className="mt-3 font-display text-6xl font-bold lowercase tracking-tight text-cream [text-shadow:0_3px_0_var(--cc-ink)]">
+        {appConfig.name}
+      </h1>
+      <p className="mt-1 font-display text-xl font-semibold">Talk like a champ</p>
+      <p className="mt-4 max-w-xs text-center font-medium">
+        A clickable preview of the main screens with pretend data. The voice examiner isn&apos;t connected yet.
       </p>
-      <div className="space-y-3">
-        {SCREENS.map((s) => (
-          <Link
-            key={s.href}
-            href={s.href}
-            className="flex items-center gap-3 overflow-hidden rounded-card border border-line bg-surface shadow-card transition hover:shadow-lift"
-          >
-            <SgScene scene={s.scene} className="h-20 w-24 shrink-0" />
-            <span className="py-2 pr-3">
-              <span className="block font-extrabold">{s.title}</span>
-              <span className="block text-sm text-ink-soft">{s.body}</span>
-            </span>
-          </Link>
-        ))}
-      </div>
-      <p className="mt-6 text-center">
-        <Link href="/design" className="font-bold text-coral underline underline-offset-4">
-          See the design system →
-        </Link>
-      </p>
-    </Page>
+      <Link
+        href="/prototype/home"
+        className="cc-press mt-6 inline-flex min-h-[56px] w-full items-center justify-center rounded-pill bg-ink font-display text-xl font-semibold text-white [--cc-press-edge:#000]"
+      >
+        Start
+      </Link>
+      <nav aria-label="All prototype screens" className="mt-8 w-full">
+        <p className="mb-2 text-center font-display font-semibold">Or jump to a screen</p>
+        <ul className="flex flex-wrap justify-center gap-2">
+          {SCREENS.map(([href, label]) => (
+            <li key={href}>
+              <Link href={href} className="inline-block rounded-pill bg-cream px-3 py-1.5 font-display text-sm font-semibold">
+                {label}
+              </Link>
+            </li>
+          ))}
+          <li>
+            <Link href="/design" className="inline-block rounded-pill bg-ink px-3 py-1.5 font-display text-sm font-semibold text-white">
+              Design system
+            </Link>
+          </li>
+        </ul>
+      </nav>
+    </main>
   );
 }
